@@ -7,8 +7,8 @@
 		{ href: '/bytes', label: 'bytes' },
 		{ href: '/notes', label: 'notes' },
 		{ href: '/talks', label: 'talks' },
-		{ href: '/tags', label: 'tags' },
-		{ href: '/resume', label: 'resume' }
+		{ href: '/projects', label: 'projects' },
+		{ href: '/tags', label: 'tags' }
 	];
 
 	const isCurrent = (pathname: string, href: string) =>
