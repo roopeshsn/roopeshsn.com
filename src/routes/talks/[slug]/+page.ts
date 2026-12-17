@@ -1,16 +1,4 @@
-export async function load({ params }: { params: { slug: string } }) {
-	const talk = await import(`../../../content/talks/${params.slug}.md`);
-	const { title, createdAt, updatedAt, summary, tags, author } = talk.metadata;
-	let formattedTags = tags.split(',').map((tag: string) => tag.trim());
-	const content = talk.default;
+import { loadPost } from '../../../utils/content';
 
-	return {
-		title,
-		createdAt,
-		updatedAt,
-		summary,
-		tags: formattedTags,
-		author,
-		content
-	};
-}
+export const load = ({ params }: { params: { slug: string } }) =>
+	loadPost(() => import(`../../../content/talks/${params.slug}.md`));

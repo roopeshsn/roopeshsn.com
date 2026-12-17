@@ -1,23 +1,8 @@
-<svelte:head>
-	<title>Resume</title>
-	<meta name="description" content="Roopesh Saravanan's Resume" />
-	<meta name="keywords" content="resume, cv" />
+<script lang="ts">
+	import Seo from '$lib/seo.svelte';
+</script>
 
-	<!-- Facebook Meta Tags -->
-	<meta property="og:url" content="https://roopeshsn.com/resume" />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Resume" />
-	<meta property="og:description" content="Roopesh Saravanan's Resume" />
-	<meta property="og:image" content="" />
-
-	<!-- Twitter Meta Tags -->
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="twitter:domain" content="roopeshsn.com" />
-	<meta property="twitter:url" content="https://roopeshsn.com/resume" />
-	<meta name="twitter:title" content="Resume" />
-	<meta name="twitter:description" content="Roopesh Saravanan's Resume" />
-	<meta name="twitter:image" content="" />
-</svelte:head>
+<Seo title="Resume" description="Roopesh Saravanan's Resume" path="/resume" keywords="resume, cv" />
 
 <div class="mt-8">
 	<h1 class="text-xl md:text-2xl font-medium mb-4">Roopesh Saravanan</h1>
@@ -29,46 +14,103 @@
 				<h4 class="text-lg font-medium">Software Development Engineer II</h4>
 				<p>F5 Networks</p>
 				<ul class="list-disc pl-6">
-					<li>Worked on cloud-native networking components involving Container Network Interface (CNI), contributing to networking behavior, connectivity, and troubleshooting workflows in Kubernetes-based environments.</li>
-					<li>Developed and debugged networking features involving MPLS, IS-IS, BGP, and CGNAT, gaining deeper hands-on experience with routing, forwarding, and NAT behavior in large-scale network systems.</li>
-					<li>Worked on container observability using eBPF to improve visibility into network flows, application connectivity, and packet-level behavior across containerized workloads.</li>
+					<li>
+						Worked on cloud-native networking components involving Container Network Interface
+						(CNI), contributing to networking behavior, connectivity, and troubleshooting workflows
+						in Kubernetes-based environments.
+					</li>
+					<li>
+						Developed and debugged networking features involving MPLS, IS-IS, BGP, and CGNAT,
+						gaining deeper hands-on experience with routing, forwarding, and NAT behavior in
+						large-scale network systems.
+					</li>
+					<li>
+						Worked on container observability using eBPF to improve visibility into network flows,
+						application connectivity, and packet-level behavior across containerized workloads.
+					</li>
 				</ul>
 			</div>
 			<div>
 				<h4 class="text-lg font-medium">Technical Solutions Engineer</h4>
 				<p>Arista Networks</p>
 				<ul class="list-disc pl-6">
-					<li>Gained experience with routing protocol internals. Developed automation tools, and parsers using C++ and Go.</li>
-					<li>Performed protocol-level validation, debugging, and troubleshooting across Layer 2 and Layer 3 and overlay tunneling protocols, including STP, MLAG, BGP, OSPF, VXLAN, and EVPN, using traffic analysis tools and packet captures. Also debugged issues at the ASIC and packet processing pipeline level leveraging knowledge of Broadcom Jericho and Trident chipsets.</li>
-					<li>Collaborated with other engineering and QA teams to define test scenarios, edge cases, and regression strategies for critical networking features and SONiC-based deployments.</li>
+					<li>
+						Gained experience with routing protocol internals. Developed automation tools, and
+						parsers using C++ and Go.
+					</li>
+					<li>
+						Performed protocol-level validation, debugging, and troubleshooting across Layer 2 and
+						Layer 3 and overlay tunneling protocols, including STP, MLAG, BGP, OSPF, VXLAN, and
+						EVPN, using traffic analysis tools and packet captures. Also debugged issues at the ASIC
+						and packet processing pipeline level leveraging knowledge of Broadcom Jericho and
+						Trident chipsets.
+					</li>
+					<li>
+						Collaborated with other engineering and QA teams to define test scenarios, edge cases,
+						and regression strategies for critical networking features and SONiC-based deployments.
+					</li>
 				</ul>
 			</div>
 			<div>
 				<h4 class="text-lg font-medium">Network Software Engineer</h4>
 				<p>Cisco Systems</p>
 				<ul class="list-disc pl-6">
-					<li>Developed internal automation tools and scripts to streamline network analysis, vulnerability assessment, and engineering workflows, improving operational efficiency and reducing manual processing.</li>
-					<li>Contributed to a Generative AI-based framework that assisted engineers in risk analysis and network assessment activities by automating data collection and recommendation workflows./li>
-					<li> Worked extensively with routing, switching, and tunneling protocols, including BGP, OSPF, GRE, and IPsec, applying protocol-level analysis and troubleshooting techniques to investigate network behavior.</li>
+					<li>
+						Developed internal automation tools and scripts to streamline network analysis,
+						vulnerability assessment, and engineering workflows, improving operational efficiency
+						and reducing manual processing.
+					</li>
+					<li>
+						Contributed to a Generative AI-based framework that assisted engineers in risk analysis
+						and network assessment activities by automating data collection and recommendation
+						workflows.
+					</li>
+					<li>
+						Worked extensively with routing, switching, and tunneling protocols, including BGP,
+						OSPF, GRE, and IPsec, applying protocol-level analysis and troubleshooting techniques to
+						investigate network behavior.
+					</li>
 				</ul>
 			</div>
 			<div>
 				<h4 class="text-lg font-medium">Open Source Software Developer</h4>
 				<p>Google Summer of Code (GSoC)</p>
 				<ul class="list-disc pl-6">
-					<li>The goal of the project, “Search Pages for the Internet Yellow Pages,” is to create a tool to visualise network entities</li>
-					<li>Worked on the implementation of crawlers to crawl from various datasets and pushed them to the graph DB</li>
-					<li>Implemented a Vue.js plugin to connect the client and the DB, enabling the querying of data with parallel execution for multiple queries, significantly reducing the response time</li>
-					<li>Worked on the implementation of plug-and-play charts (pie, treemap, hover events, and more) using Plotly</li>
+					<li>
+						The goal of the project, “Search Pages for the Internet Yellow Pages,” is to create a
+						tool to visualise network entities
+					</li>
+					<li>
+						Worked on the implementation of crawlers to crawl from various datasets and pushed them
+						to the graph DB
+					</li>
+					<li>
+						Implemented a Vue.js plugin to connect the client and the DB, enabling the querying of
+						data with parallel execution for multiple queries, significantly reducing the response
+						time
+					</li>
+					<li>
+						Worked on the implementation of plug-and-play charts (pie, treemap, hover events, and
+						more) using Plotly
+					</li>
 				</ul>
 			</div>
 			<div class="my-2">
 				<h4 class="text-lg font-medium">Software Engineering Intern</h4>
 				<p>Pando (Full-time)</p>
 				<ul class="list-disc pl-6">
-					<li>Worked on an internal tool that increases the Customer Conversion Rate (CCR) through visualizations that the Value Discovery Team uses.</li>
-					<li>Implemented a Geolocation service that decreases the response time by calling the OSRM API by nearly 60% from its previous one.</li>
-					<li>Worked on the edge cases on optimization problems while loading and unloading truck scenarios.</li>
+					<li>
+						Worked on an internal tool that increases the Customer Conversion Rate (CCR) through
+						visualizations that the Value Discovery Team uses.
+					</li>
+					<li>
+						Implemented a Geolocation service that decreases the response time by calling the OSRM
+						API by nearly 60% from its previous one.
+					</li>
+					<li>
+						Worked on the edge cases on optimization problems while loading and unloading truck
+						scenarios.
+					</li>
 				</ul>
 			</div>
 			<div>
@@ -150,7 +192,7 @@
 			href="https://drive.google.com/file/d/1hlbT1WZnP7QUBHPMveSwCoK3dFWuRqJC/view?usp=sharing"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="text-blue-900 underline">here</a
+			class="text-blue-900 dark:text-blue-300 underline">here</a
 		>.
 	</div>
 </div>

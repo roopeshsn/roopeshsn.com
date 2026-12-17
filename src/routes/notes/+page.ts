@@ -1,8 +1,5 @@
-import fetchNotes from "../../utils/fetchNotes"
+import fetchNotes from '../../utils/fetchNotes';
 
-export async function load({ params }: { params: { slug: string } }) {
-  const res = await fetchNotes()
-  return {
-    res
-  }
+export async function load() {
+	return { res: await fetchNotes() };
 }

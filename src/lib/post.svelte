@@ -1,0 +1,70 @@
+<script lang="ts">
+	import { page } from '$app/stores';
+	import { website, name } from '$lib/info';
+	import { formatDate, tagSlug } from '../utils/content';
+	import Seo from '$lib/seo.svelte';
+	import type { Component } from 'svelte';
+
+	export let data: {
+		title: string;
+		summary: string;
+		author?: string;
+		image: string;
+		tags: string[];
+		createdAt: string;
+		updatedAt: string;
+		readingTime?: number;
+		content: Component;
+	};
+
+	$: jsonLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		headline: data.title,
+		description: data.summary,
+		datePublished: data.createdAt,
+		dateModified: data.updatedAt,
+		author: { '@type': 'Person', name: data.author || name },
+		mainEntityOfPage: `${website}${$page.url.pathname}`
+	}).replace(/</g, '\\u003c');
+</script>
+
+<Seo
+	title={data.title}
+	description={data.summary}
+	path={$page.url.pathname}
+	keywords={data.tags.join(', ')}
+	author={data.author}
+	image={data.image}
+	type="article"
+/>
+
+<svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD is serialized and `<` is escaped -->
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
+</svelte:head>
+
+<article
+	class="prose dark:prose-invert w-full max-w-full mt-8 prose-headings:font-medium [&_:is(h2,h3,h4)>a]:font-[inherit] [&_:is(h2,h3,h4)>a]:no-underline [&_:is(h2,h3,h4)>a:hover]:underline"
+>
+	<h1 class="text-xl md:text-2xl lg:text-3xl">{data.title}</h1>
+	<p class="text-sm text-gray-500 dark:text-gray-400">
+		Published: <time datetime={data.createdAt}>{formatDate(data.createdAt)}</time>
+		{#if data.readingTime}&middot; {data.readingTime} min read{/if}
+	</p>
+	<div class="mt-4">
+		<svelte:component this={data.content} />
+	</div>
+	<div class="text-sm text-gray-500 dark:text-gray-400">
+		Last updated: <time datetime={data.updatedAt}>{formatDate(data.updatedAt)}</time>
+	</div>
+	<div class="mt-4">
+		{#each data.tags as tag (tag)}
+			<a
+				href="/tags/{tagSlug(tag)}"
+				class="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100 text-xs font-medium mr-2 px-2.5 py-0.5 rounded no-underline hover:underline"
+				>{tag}</a
+			>
+		{/each}
+	</div>
+</article>

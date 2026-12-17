@@ -1,62 +1,50 @@
 import fetchBytes from '../../utils/fetchBytes';
-import { website } from '$lib/info'
+import fetchNotes from '../../utils/fetchNotes';
+import fetchTalks from '../../utils/fetchTalks';
+import { fetchTags } from '../../utils/tags';
+import { website } from '$lib/info';
 
 export const prerender = true;
 
-type Byte = {
-    meta: Record<string, any>
-    path: string;
-}
+type Url = { path: string; lastmod?: string };
 
 export async function GET() {
-	const bytes: Byte[] = await fetchBytes();
-	const body = xml(bytes);
+	const [bytes, notes, talks, tags] = await Promise.all([
+		fetchBytes(),
+		fetchNotes(),
+		fetchTalks(),
+		fetchTags()
+	]);
 
-	const headers = {
-        'Cache-Control': `max-age=0, s-max-age=600`,
-		'Content-Type': 'application/xml'
-	};
+	const urls: Url[] = [
+		{ path: '' },
+		{ path: '/bytes' },
+		{ path: '/notes' },
+		{ path: '/talks' },
+		{ path: '/tags' },
+		{ path: '/resume' },
+		...tags.map((tag) => ({ path: `/tags/${tag.slug}` })),
+		...[...bytes, ...notes, ...talks].map((entry) => ({
+			path: `/${entry.path}`,
+			lastmod: new Date(entry.meta.updatedAt ?? entry.meta.createdAt).toISOString()
+		}))
+	];
 
-	return new Response(body, { headers });
-}
+	const body = `<?xml version="1.0" encoding="UTF-8" ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls
+		.map(
+			({ path, lastmod }) => `
+  <url>
+    <loc>${website}${path}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
+  </url>`
+		)
+		.join('')}
+</urlset>`;
 
-const xml = (bytes: Byte[]) => {
-    return `<?xml version="1.0" encoding="UTF-8" ?>
-    <urlset 
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-      xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
-      xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
-      xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0"
-      xmlns:pagemap="http://www.google.com/schemas/sitemap-pagemap/1.0"
-      xmlns:xhtml="http://www.w3.org/1999/xhtml"
-    >
-        <url>
-            <loc>${website}</loc>
-            <priority>1.0</priority>
-        </url>
-        <url>
-            <loc>${website}/bytes</loc>
-            <changefreq>monthly</changefreq>
-            <priority>1.0</priority>
-        </url>
-        <url>
-            <loc>${website}/resume</loc>
-            <changefreq>monthly</changefreq>
-            <priority>1.0</priority>
-        </url>
-        ${bytes
-            .map(
-              (byte) => `<url>
-                <loc>${website}/${byte.path}</loc>
-                <lastmod>${new Date(byte.meta.createdAt).toISOString()}</lastmod>
-                <changefreq>monthly</changefreq>
-                <priority>1.0</priority>
-              </url>`
-            )
-            .join('')}
-    </urlset>
-    `
+	return new Response(body, {
+		headers: {
+			'Cache-Control': 'max-age=0, s-maxage=600',
+			'Content-Type': 'application/xml'
+		}
+	});
 }

@@ -1,10 +1,32 @@
-<header class="flex justify-between items-center py-4">
-	<div><a href="/">roopeshsn</a></div>
-	<div class="flex justify-between">
-		<div class="mr-4"><a href="/">home</a></div>
-		<div class="mr-4"><a href="/bytes">bytes</a></div>
-		<div class="mr-4"><a href="/notes">notes</a></div>
-		<div class="mr-4"><a href="/talks">talks</a></div>
-		<div><a href="/resume">resume</a></div>
-	</div>
+<script lang="ts">
+	import { page } from '$app/stores';
+	import ThemeToggle from '$lib/theme-toggle.svelte';
+
+	const links = [
+		{ href: '/', label: 'home' },
+		{ href: '/bytes', label: 'bytes' },
+		{ href: '/notes', label: 'notes' },
+		{ href: '/talks', label: 'talks' },
+		{ href: '/tags', label: 'tags' },
+		{ href: '/resume', label: 'resume' }
+	];
+
+	const isCurrent = (pathname: string, href: string) =>
+		href === '/' ? pathname === '/' : pathname.startsWith(href);
+</script>
+
+<header class="flex flex-wrap justify-between items-center gap-x-4 py-4">
+	<a href="/">roopeshsn</a>
+	<nav aria-label="Main">
+		<ul class="flex flex-wrap gap-x-4">
+			{#each links as { href, label } (href)}
+				{@const current = isCurrent($page.url.pathname, href)}
+				<li>
+					<a {href} class:underline={current} aria-current={current ? 'page' : undefined}>{label}</a
+					>
+				</li>
+			{/each}
+			<li><ThemeToggle /></li>
+		</ul>
+	</nav>
 </header>

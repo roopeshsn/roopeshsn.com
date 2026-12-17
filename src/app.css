@@ -2,3 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+	html {
+		color-scheme: light;
+	}
+
+	html.dark {
+		color-scheme: dark;
+	}
+
+	body {
+		@apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+	}
+}
+
+/* Prism token colours. Typography renders `pre` on a dark background in both themes. */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #9ca3af;
+	font-style: italic;
+}
+
+.token.punctuation {
+	color: #d1d5db;
+}
+
+.token.keyword,
+.token.atrule,
+.token.selector,
+.token.important {
+	color: #c4b5fd;
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.inserted {
+	color: #86efac;
+}
+
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol {
+	color: #fdba74;
+}
+
+.token.function,
+.token.class-name {
+	color: #93c5fd;
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+	color: #67e8f9;
+}
+
+.token.property,
+.token.tag,
+.token.deleted {
+	color: #fca5a5;
+}
+
+.token.builtin,
+.token.macro,
+.token.directive {
+	color: #fcd34d;
+}
