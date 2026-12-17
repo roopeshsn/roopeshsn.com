@@ -19,6 +19,14 @@ systems, networking, and the web.
 // Your social usernames, empty strings won't be used.
 // For sake of the live demo, I'm using `username/repo` for github,
 // but you can replace with just your username.
+// Comments stay hidden until `categoryId` is set (copy it from https://giscus.app).
+export const giscus = {
+	repo: 'roopeshsn/roopeshsn.com',
+	repoId: 'R_kgDOKFeksg',
+	category: 'Announcements',
+	categoryId: 'DIC_kwDOKFekss4DNsOO'
+};
+
 export const github = 'roopeshsn';
 export const twitter = 'roopeshsn';
 export const linkedin = 'roopeshsn';

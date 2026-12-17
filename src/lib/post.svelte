@@ -4,6 +4,7 @@
 	import { formatDate, tagSlug } from '../utils/content';
 	import Seo from '$lib/seo.svelte';
 	import Toc from '$lib/toc.svelte';
+	import Comments from '$lib/comments.svelte';
 	import type { Component } from 'svelte';
 
 	export let data: {
@@ -97,4 +98,8 @@
 			{/each}
 		</div>
 	</article>
+	<!-- Keyed so moving between posts remounts the embed on the new page's thread. -->
+	{#key $page.url.pathname}
+		<Comments />
+	{/key}
 </div>
