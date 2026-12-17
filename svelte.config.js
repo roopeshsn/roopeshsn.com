@@ -4,6 +4,7 @@ import { mdsvex } from 'mdsvex';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { readingTime } from './plugins/reading-time.js';
+import { toc } from './plugins/toc.js';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -14,7 +15,7 @@ const config = {
 		mdsvex({
 			extensions: ['.md', '.svx'],
 			remarkPlugins: [readingTime],
-			rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }]]
+			rehypePlugins: [rehypeSlug, toc, [rehypeAutolinkHeadings, { behavior: 'wrap' }]]
 		})
 	],
 	kit: {

@@ -11,7 +11,10 @@ export type Metadata = {
 	author?: string;
 	image?: string;
 	readingTime?: number;
+	toc?: TocItem[];
 };
+
+export type TocItem = { id: string; text: string; depth: number };
 
 type Module = { metadata: Metadata; default: Component };
 
@@ -43,8 +46,11 @@ export async function loadEntries(collection: string, files: Glob): Promise<Cont
 			const module = (await resolver()) as Module;
 			validateMetadata(module.metadata ?? ({} as Metadata), file);
 			const slug = file.split('/').pop()!.replace(/\.md$/, '');
+			// The index is only needed on the post page, so keep it out of list data.
+			const meta: Metadata = { ...module.metadata, createdAt: toIso(module.metadata.createdAt) };
+			delete meta.toc;
 			return {
-				meta: { ...module.metadata, createdAt: toIso(module.metadata.createdAt) },
+				meta,
 				path: `${collection}/${slug}`
 			};
 		})
@@ -59,7 +65,8 @@ export async function loadPost(importer: () => Promise<Module>) {
 	} catch {
 		error(404, 'Not found');
 	}
-	const { title, createdAt, updatedAt, summary, tags, author, image, readingTime } = post.metadata;
+	const { title, createdAt, updatedAt, summary, tags, author, image, readingTime, toc } =
+		post.metadata;
 	return {
 		title,
 		createdAt: toIso(createdAt),
@@ -69,6 +76,7 @@ export async function loadPost(importer: () => Promise<Module>) {
 		author,
 		image: image ?? 'none',
 		readingTime,
+		toc: toc ?? [],
 		content: post.default
 	};
 }
