@@ -12,8 +12,7 @@ export const name = `${firstName} ${lastName}`;
 // Used for the landing page & footer of posts
 // export const avatar = 'https://picsum.photos/id/203/250/250'
 export const bio = `\
-Hi! My name is Roopesh Saravanan. I am a graduate in electrical and electronics
-engineering. I am passionate about hardware and software engineering, particularly embedded
+Hi! My name is Roopesh Saravanan. I am passionate about hardware and software engineering, particularly embedded
 systems, networking, and the web.
 `;
 

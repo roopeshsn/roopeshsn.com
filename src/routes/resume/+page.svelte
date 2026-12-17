@@ -26,20 +26,30 @@
 		<h2 class="text-xl font-medium">Work Experience</h2>
 		<div>
 			<div>
-				<h4 class="text-lg font-medium">Technical Solutions Engineer</h4>
-				<p>Arista Networks</p>
+				<h4 class="text-lg font-medium">Software Development Engineer II</h4>
+				<p>F5 Networks</p>
 				<ul class="list-disc pl-6">
-					<li>I don’t have much to write here at the moment.</li>
+					<li>Worked on cloud-native networking components involving Container Network Interface (CNI), contributing to networking behavior, connectivity, and troubleshooting workflows in Kubernetes-based environments.</li>
+					<li>Developed and debugged networking features involving MPLS, IS-IS, BGP, and CGNAT, gaining deeper hands-on experience with routing, forwarding, and NAT behavior in large-scale network systems.</li>
+					<li>Worked on container observability using eBPF to improve visibility into network flows, application connectivity, and packet-level behavior across containerized workloads.</li>
 				</ul>
 			</div>
 			<div>
-				<h4 class="text-lg font-medium">Network Consulting Engineer</h4>
+				<h4 class="text-lg font-medium">Technical Solutions Engineer</h4>
+				<p>Arista Networks</p>
+				<ul class="list-disc pl-6">
+					<li>Gained experience with routing protocol internals. Developed automation tools, and parsers using C++ and Go.</li>
+					<li>Performed protocol-level validation, debugging, and troubleshooting across Layer 2 and Layer 3 and overlay tunneling protocols, including STP, MLAG, BGP, OSPF, VXLAN, and EVPN, using traffic analysis tools and packet captures. Also debugged issues at the ASIC and packet processing pipeline level leveraging knowledge of Broadcom Jericho and Trident chipsets.</li>
+					<li>Collaborated with other engineering and QA teams to define test scenarios, edge cases, and regression strategies for critical networking features and SONiC-based deployments.</li>
+				</ul>
+			</div>
+			<div>
+				<h4 class="text-lg font-medium">Network Software Engineer</h4>
 				<p>Cisco Systems</p>
 				<ul class="list-disc pl-6">
-					<li>I am part of BCS/LCS technology group within the Customer Experience (CX) Division</li>
-					<li>Gained knowledge in L2, and L3 technologies and configuring routing, switching, and VPN tunneling protocols, including STP, BGP, OSPF, GRE, and IPsec, as well as automating configurations using Ansible and Terraform</li>
-					<li>Carry out risk analysis proactively for customer networks, including Telstra, HSBC, and Rogers Communications. Minimized risks, reporting software vulnerabilities, and making hardware and software recommendations</li>
-					<li>Worked on an internal tool to improve the efficiency of engineers in the risk analysis process and vulnerability assessment (Cisco Security Advisories) using Generative AI. Also initiated efforts to build internal automation scripts and tools</li>
+					<li>Developed internal automation tools and scripts to streamline network analysis, vulnerability assessment, and engineering workflows, improving operational efficiency and reducing manual processing.</li>
+					<li>Contributed to a Generative AI-based framework that assisted engineers in risk analysis and network assessment activities by automating data collection and recommendation workflows./li>
+					<li> Worked extensively with routing, switching, and tunneling protocols, including BGP, OSPF, GRE, and IPsec, applying protocol-level analysis and troubleshooting techniques to investigate network behavior.</li>
 				</ul>
 			</div>
 			<div>

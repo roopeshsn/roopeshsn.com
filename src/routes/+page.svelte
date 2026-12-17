@@ -50,7 +50,7 @@
 
 				I am from Tamil Nadu, and most of them here do the same thing because the previous-to-previous generation had a thought that the caste system can be abolished by not including it as their surname. It's been more than 60 years, but still caste-related violence and honor killing are still practiced. 
 				
-				Coming back to my bio, I fix networks for a living. I work in TAC at Arista Networks. Previously I worked at Cisco in Professional Services. I am a software hobbyist. I write code in my free time.
+				Coming back to my bio, I work as a Software Engineer at F5 Networks. Previously I worked at Arista and Cisco. 
 
 				Find me on <a
 					href="https://github.com/roopeshsn"
