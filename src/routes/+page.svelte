@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Byte from '$lib/byte.svelte';
 	import Seo from '$lib/seo.svelte';
+	import TamilKingdoms from '$lib/tamil-kingdoms.svelte';
 	import { website, name } from '$lib/info';
 	import { formatDate } from '../utils/content';
 	export let data;
@@ -29,6 +30,9 @@
 <div>
 	<div class="mt-8">
 		<h1 class="text-xl md:text-2xl">Welcome to one of my leased spaces on the Internet!</h1>
+		<div class="mx-auto mt-6 max-w-xl text-gray-700 dark:text-gray-300">
+			<TamilKingdoms />
+		</div>
 		<div class="mt-4 space-y-4">
 			<p>
 				Hi! My full name is Roopesh Saravanan. Saravanan is my father's name. As I grow up, many of
