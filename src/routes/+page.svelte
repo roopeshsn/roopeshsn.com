@@ -10,11 +10,7 @@
 		'@type': 'Person',
 		name,
 		url: website,
-		sameAs: [
-			'https://github.com/roopeshsn',
-			'https://linkedin.com/in/roopeshsn',
-			'https://twitter.com/roopeshsn'
-		]
+		sameAs: ['https://github.com/roopeshsn', 'https://linkedin.com/in/roopeshsn']
 	});
 </script>
 
@@ -55,19 +51,15 @@
 					class="text-blue-900 dark:text-blue-300 underline"
 					target="_blank"
 					rel="noopener noreferrer">GitHub</a
-				>,
+				>
+				and
 				<a
 					href="https://linkedin.com/in/roopeshsn"
 					class="text-blue-900 dark:text-blue-300 underline"
 					target="_blank"
 					rel="noopener noreferrer">LinkedIn</a
-				>, and
-				<a
-					href="https://twitter.com/roopeshsn"
-					class="text-blue-900 dark:text-blue-300 underline"
-					target="_blank"
-					rel="noopener noreferrer">Twitter</a
-				>.
+				>. Or send me a message through the
+				<a href="/contact" class="text-blue-900 dark:text-blue-300 underline">contact form</a>.
 			</p>
 		</div>
 	</div>

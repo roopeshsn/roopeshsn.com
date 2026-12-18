@@ -27,6 +27,13 @@ export const giscus = {
 	categoryId: 'DIC_kwDOKFekss4DNsOO'
 };
 
+// The form stays hidden until `accessKey` is set. Web3Forms keys are public by design;
+// the destination email is configured on their dashboard, not here.
+export const web3forms = {
+	accessKey: '3ac91136-01f9-4d03-8cf4-7c668e14e40b'
+};
+
+export const email = 'roopesh@roopeshsn.com';
+
 export const github = 'roopeshsn';
-export const twitter = 'roopeshsn';
 export const linkedin = 'roopeshsn';
