@@ -23,6 +23,7 @@ export async function GET() {
 		{ path: '/talks' },
 		{ path: '/projects' },
 		{ path: '/contact' },
+		{ path: '/guestbook' },
 		{ path: '/tags' },
 		...tags.map((tag) => ({ path: `/tags/${tag.slug}` })),
 		...[...bytes, ...notes, ...talks].map((entry) => ({

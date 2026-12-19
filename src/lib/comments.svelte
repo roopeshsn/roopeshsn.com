@@ -2,6 +2,9 @@
 	import { onMount } from 'svelte';
 	import { giscus } from '$lib/info';
 
+	// Leave empty to map each page to its own thread by URL path; set it to share one thread.
+	export let term = '';
+
 	const ORIGIN = 'https://giscus.app';
 	const theme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 
@@ -21,7 +24,8 @@
 			'repo-id': giscus.repoId,
 			category: giscus.category,
 			'category-id': giscus.categoryId,
-			mapping: 'pathname',
+			mapping: term ? 'specific' : 'pathname',
+			...(term ? { term } : {}),
 			strict: '1',
 			'reactions-enabled': '1',
 			'emit-metadata': '0',
